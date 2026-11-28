@@ -12,7 +12,7 @@ permissions:
 jobs:
   rubocop:
     name: RuboCop
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     env:
       BUNDLE_GEMFILE: gemfiles/rubocop.gemfile
