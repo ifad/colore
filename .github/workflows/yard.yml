@@ -12,12 +12,12 @@ permissions:
 jobs:
   yard:
     name: YARD
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
     - uses: actions/checkout@v7.0.1
     - name: Set up Ruby
-      uses: ruby/setup-ruby@v1.335.0
+      uses: ruby/setup-ruby@v1.343.0
       with:
         ruby-version: '2.6.10'
         bundler-cache: false
