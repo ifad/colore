@@ -12,7 +12,7 @@ permissions:
 jobs:
   test:
     name: Ruby specs
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     services:
       redis:
@@ -24,10 +24,17 @@ jobs:
       TIKA_VERSION: '3.2.1'
 
     steps:
-    - name: Install ImageMagick, libmagic-dev, LibreOffice, Tesseract OCR, wkhtmltopdf
+    - name: Install ImageMagick, libmagic-dev, LibreOffice, Tesseract OCR
       run: |
         sudo apt-get update
-        sudo apt-get -yq --no-install-suggests --no-install-recommends install imagemagick libmagic-dev libreoffice tesseract-ocr tesseract-ocr-ara tesseract-ocr-spa tesseract-ocr-fra wkhtmltopdf
+        sudo apt-get -yq --no-install-suggests --no-install-recommends install imagemagick libmagic-dev libreoffice tesseract-ocr tesseract-ocr-ara tesseract-ocr-spa tesseract-ocr-fra libxrender1 libxext6 libjpeg-turbo8 xfonts-75dpi libfontconfig1 libfreetype6 libpng16-16
+    # Ubuntu 26.04 dropped wkhtmltopdf because QtWebKit is gone, so use the
+    # upstream build, which bundles its own Qt.
+    - name: Install wkhtmltopdf
+      run: |
+        wget --quiet https://github.com/wkhtmltopdf/wkhtmltopdf/releases/download/0.12.4/wkhtmltox-0.12.4_linux-generic-amd64.tar.xz -O /tmp/wkhtmltox.tar.xz
+        sudo tar -xJf /tmp/wkhtmltox.tar.xz -C /usr/local --strip-components=1
+        rm -f /tmp/wkhtmltox.tar.xz
     - uses: actions/cache@v6.1.0
       name: Check Apache Tika
       id: cache-tika

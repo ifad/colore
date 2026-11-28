@@ -12,7 +12,7 @@ permissions:
 jobs:
   rubocop:
     name: RuboCop
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     env:
       BUNDLE_GEMFILE: gemfiles/rubocop.gemfile
@@ -22,7 +22,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1.343.0
         with:
-          ruby-version: 3.4.5
+          ruby-version: '4.0'
           bundler-cache: true
           rubygems: latest
       - name: RuboCop
