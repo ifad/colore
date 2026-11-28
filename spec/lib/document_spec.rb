@@ -243,6 +243,8 @@ RSpec.describe Colore::Document do
       dochash = Colore::Utils.symbolize_keys document.to_hash
       dochash[:versions].each_value do |v|
         v.each_value { |v1| v1.delete :created_at }
+        expect(ms_word_mime_types).to include(v[:docx][:content_type])
+        v[:docx][:content_type] = 'application/zip; charset=binary'
       end
       expect(dochash).to match testhash
     end

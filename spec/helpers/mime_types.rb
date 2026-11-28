@@ -39,5 +39,6 @@ def tesseract_hocr_mime_types
   [
     'application/xml; charset=us-ascii', # tesseract v3
     'text/xml; charset=us-ascii', # tesseract v4
+    'application/xhtml+xml; charset=us-ascii', # tesseract 5.5
   ]
 end
