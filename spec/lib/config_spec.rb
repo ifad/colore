@@ -20,7 +20,7 @@ RSpec.describe Colore::C_ do
     end
 
     it 'reads from environment variables' do
-      expect(ENV).to receive(:fetch).with('TEST_REDIS_NAMESPACE', 'foobar').and_return('custom')
+      stub_const('ENV', ENV.to_h.merge('TEST_REDIS_NAMESPACE' => 'custom'))
       expect(described_class.config.redis[:namespace]).to eq 'custom'
     end
   end
